@@ -73,6 +73,8 @@ namespace PerformanceBenchmarks
                 AddColumn(StatisticColumn.P95, StatisticColumn.Max, StatisticColumn.Median,
                     StatisticColumn.OperationsPerSecond, CategoriesColumn.Default, StatisticColumn.Error);
             }
+            
+            
         }
 
         private ServiceProvider _serviceProvider;
