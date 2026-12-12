@@ -1,0 +1,115 @@
+{
+  "npmPublish": false,
+  "projectPath": "${process.env.PROJECT_PATH}",
+  "includeSymbols": true,
+  "plugins": [
+    [
+      "@semantic-release/commit-analyzer",
+      {
+        "releaseRules": [
+          {
+            "type": "build",
+            "release": "patch"
+          },
+          {
+            "type": "new",
+            "release": "patch"
+          },
+          {
+            "type": "ci",
+            "release": "patch"
+          },
+          {
+            "type": "chore",
+            "release": "patch"
+          },
+          {
+            "type": "docs",
+            "release": "patch"
+          },
+          {
+            "type": "refactor",
+            "release": "patch"
+          },
+          {
+            "type": "style",
+            "release": "patch"
+          },
+          {
+            "type": "test",
+            "release": "patch"
+          }
+        ]
+      }
+    ],
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/changelog",
+      {
+        "changelogFile": "CHANGELOG.md",
+        "changelogTitle": "# Semantic Versioning Changelog"
+      }
+    ],
+    [
+      "@droidsolutions-oss/semantic-release-update-file",
+      {
+        "files": [
+          {
+            "path": [
+              "Directory.Build.props"
+            ],
+            "type": "xml",
+            "replacements": [
+              {
+                "key": "Version",
+                "value": "${nextRelease.version}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "@semantic-release/git",
+      {
+        "assets": [
+          "CHANGELOG.md",
+          "Directory.Build.props",
+          "${process.env.PACKAGE_OUTPUT_DIRECTORY}"
+        ],
+        "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+      }
+    ],
+    "@semantic-release/github"
+  ],
+  "files": [
+    {
+      "path": [
+        "Directory.Build.props"
+      ],
+      "type": "xml",
+      "replacements": [
+        {
+          "key": "VersionPrefix",
+          "value": "${nextRelease.version}"
+        },
+        {
+          "key": "RepositoryCommit",
+          "value": "${CI_COMMIT_SHA}"
+        }
+      ]
+    }
+  ],
+  "branches": [
+    "master",
+    {
+      "name": "beta",
+      "prerelease": true,
+      "channel": "beta"
+    },   
+    {
+      "name": "prerelease",
+      "prerelease": true
+    }
+  ]
+}
